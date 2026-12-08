@@ -1,0 +1,1102 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-serb-cyan: var(--serb-cyan);
+  --color-serb-violet: var(--serb-violet);
+  --color-serb-coral: var(--serb-coral);
+  --color-ios-blue: var(--ios-blue);
+  --color-ios-green: var(--ios-green);
+  --color-ios-red: var(--ios-red);
+  --color-ios-amber: var(--ios-amber);
+  --color-ios-surface: var(--ios-surface);
+  --color-ios-surface-elevated: var(--ios-surface-elevated);
+  --color-discord-rail: var(--discord-rail);
+  --color-discord-sidebar: var(--discord-sidebar);
+  --color-discord-chat: var(--discord-chat);
+  --color-discord-input: var(--discord-input);
+  --color-discord-blurple: var(--discord-blurple);
+  --color-whatsapp-bg: var(--whatsapp-bg);
+  --color-whatsapp-out: var(--whatsapp-out);
+  --color-whatsapp-in: var(--whatsapp-in);
+  --color-whatsapp-green: var(--whatsapp-green);
+  --color-whatsapp-chrome: var(--whatsapp-chrome);
+  --color-whatsapp-list: var(--whatsapp-list);
+  --color-whatsapp-read: var(--whatsapp-read);
+  --color-whatsapp-text2: var(--whatsapp-text2);
+  --color-whatsapp-sep: var(--whatsapp-sep);
+  --color-whatsapp-field: var(--whatsapp-field);
+  --color-whatsapp-chip-border: var(--whatsapp-chip-border);
+  --color-whatsapp-chip-on: var(--whatsapp-chip-on);
+  --color-whatsapp-chip-on-text: var(--whatsapp-chip-on-text);
+  --color-whatsapp-chip-text: var(--whatsapp-chip-text);
+  --color-whatsapp-day: var(--whatsapp-day);
+  --color-whatsapp-soft-text: var(--whatsapp-soft-text);
+  --color-notes-paper: var(--notes-paper);
+  --color-notes-surface: var(--notes-surface);
+  --color-notes-muted: var(--notes-muted);
+  --color-notes-gold: var(--notes-gold);
+  --color-discord-icon-top: var(--discord-icon-top);
+  --color-discord-icon-base: var(--discord-icon-base);
+  --color-chat-icon-top: var(--chat-icon-top);
+  --color-chat-icon-base: var(--chat-icon-base);
+  --color-icon-paper: var(--icon-paper);
+  --color-icon-paper-shade: var(--icon-paper-shade);
+  --color-petal-orange: var(--petal-orange);
+  --color-petal-yellow: var(--petal-yellow);
+  --color-petal-green: var(--petal-green);
+  --color-petal-aqua: var(--petal-aqua);
+  --color-petal-blue: var(--petal-blue);
+  --color-petal-indigo: var(--petal-indigo);
+  --color-petal-purple: var(--petal-purple);
+  --color-petal-pink: var(--petal-pink);
+  --color-icon-silver: var(--icon-silver);
+  --color-icon-metal: var(--icon-metal);
+  --color-icon-charcoal: var(--icon-charcoal);
+  --color-icon-graphite: var(--icon-graphite);
+  --color-icon-lens: var(--icon-lens);
+  --color-icon-sky: var(--icon-sky);
+  --color-icon-notes-paper: var(--icon-notes-paper);
+  --color-icon-notes-top: var(--icon-notes-top);
+  --color-icon-notes-base: var(--icon-notes-base);
+  --color-icon-rule: var(--icon-rule);
+  --color-icon-ink: var(--icon-ink);
+  --color-icon-alert: var(--icon-alert);
+  --color-icon-link: var(--icon-link);
+  --color-icon-orange: var(--icon-orange);
+  --color-icon-music-top: var(--icon-music-top);
+  --color-icon-music-base: var(--icon-music-base);
+  --color-icon-folder: var(--icon-folder);
+  --color-icon-steel: var(--icon-steel);
+  --color-icon-gear: var(--icon-gear);
+  --color-icon-gear-inner: var(--icon-gear-inner);
+  --color-icon-weather-top: var(--icon-weather-top);
+  --color-icon-weather-mid: var(--icon-weather-mid);
+  --color-icon-weather-base: var(--icon-weather-base);
+  --color-icon-map-paper: var(--icon-map-paper);
+  --color-icon-map-land: var(--icon-map-land);
+  --color-icon-map-park: var(--icon-map-park);
+  --color-icon-map-water: var(--icon-map-water);
+  --color-icon-mail-top: var(--icon-mail-top);
+  --color-icon-mail-base: var(--icon-mail-base);
+  --color-hardware: var(--hardware);
+  --color-widget-paper: var(--widget-paper);
+  --color-widget-ink: var(--widget-ink);
+  --color-widget-muted: var(--widget-muted);
+  --color-widget-header: var(--widget-header);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Arabic", "Geeza Pro", "Helvetica Neue",
+    "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Arabic", "Geeza Pro", "Helvetica Neue",
+    "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+}
+
+:root {
+  --radius: 0.75rem;
+  --discord-icon-top: oklch(0.6292 0.1885 275.86);
+  --discord-icon-base: oklch(0.5774 0.2091 273.85);
+  --chat-icon-top: oklch(0.8642 0.2117 146.83);
+  --chat-icon-base: oklch(0.702 0.1983 146.91);
+  --icon-paper: oklch(1 0 89.88);
+  --icon-paper-shade: oklch(0.967 0.0029 264.54);
+  --petal-orange: oklch(0.7824 0.1711 67.22);
+  --petal-yellow: oklch(0.8849 0.1805 94.78);
+  --petal-green: oklch(0.7556 0.2082 146.98);
+  --petal-aqua: oklch(0.7706 0.1181 211.98);
+  --petal-blue: oklch(0.6243 0.2056 255.49);
+  --petal-indigo: oklch(0.5564 0.2032 278.15);
+  --petal-purple: oklch(0.656 0.2274 312.42);
+  --petal-pink: oklch(0.6577 0.2317 16.02);
+  --icon-silver: oklch(0.9276 0.0058 264.53);
+  --icon-metal: oklch(0.7137 0.0192 261.32);
+  --icon-charcoal: oklch(0.2273 0.0038 286.09);
+  --icon-graphite: oklch(0.3492 0.0034 286.22);
+  --icon-lens: oklch(0.2077 0.0398 265.75);
+  --icon-sky: oklch(0.7535 0.139 232.66);
+  --icon-notes-paper: oklch(0.9905 0.0026 106.45);
+  --icon-notes-top: oklch(0.8704 0.166 89.76);
+  --icon-notes-base: oklch(0.8128 0.1675 82.05);
+  --icon-rule: oklch(0.8717 0.0093 258.34);
+  --icon-ink: oklch(0.2101 0.0318 264.66);
+  --icon-alert: oklch(0.6542 0.2321 28.66);
+  --icon-link: oklch(0.6028 0.2177 257.42);
+  --icon-orange: oklch(0.7652 0.1752 62.57);
+  --icon-music-top: oklch(0.6897 0.193 11.57);
+  --icon-music-base: oklch(0.641 0.2378 20.44);
+  --icon-folder: oklch(0.6671 0.1615 245.54);
+  --icon-steel: oklch(0.551 0.0234 264.36);
+  --icon-gear: oklch(0.2781 0.0296 256.85);
+  --icon-gear-inner: oklch(0.3729 0.0306 259.73);
+  --icon-weather-top: oklch(0.5049 0.1505 256);
+  --icon-weather-mid: oklch(0.6383 0.1549 252.41);
+  --icon-weather-base: oklch(0.7474 0.1244 244.23);
+  --icon-map-paper: oklch(0.954 0.0199 154.9);
+  --icon-map-land: oklch(0.9243 0.1151 95.75);
+  --icon-map-park: oklch(0.925 0.0806 155.99);
+  --icon-map-water: oklch(0.9014 0.0555 230.9);
+  --icon-mail-top: oklch(0.6661 0.1826 251.8);
+  --icon-mail-base: oklch(0.5645 0.2185 261.16);
+  --hardware: oklch(0.035 0 0);
+  --widget-paper: oklch(0.19 0.005 95);
+  --widget-ink: oklch(0.97 0.005 95);
+  --widget-muted: oklch(0.66 0.008 95);
+  --widget-header: oklch(0.87 0.16 92);
+  --wallpaper-fallback: #120e26;
+  --lost-mode-glass: oklch(1 0 0 / 15%);
+  --stage: oklch(0.055 0.003 270);
+  --notification-glass: oklch(1 0 0 / 14%);
+  --dock-glass: oklch(0.83 0.018 270 / 18%);
+  --glass-border: oklch(1 0 0 / 9%);
+  --device-shadow: 0 28px 65px -12px oklch(0 0 0 / 85%);
+  --text-shadow: 0 1px 4px oklch(0 0 0 / 65%);
+  --background: oklch(0.12 0.022 278);
+  --foreground: oklch(0.97 0.006 270);
+  --card: oklch(0.165 0.024 278);
+  --card-foreground: oklch(0.97 0.006 270);
+  --popover: oklch(0.17 0.024 278);
+  --popover-foreground: oklch(0.97 0.006 270);
+  --primary: oklch(0.68 0.16 286);
+  --primary-foreground: oklch(0.98 0.004 270);
+  --secondary: oklch(0.23 0.028 278);
+  --secondary-foreground: oklch(0.95 0.008 270);
+  --muted: oklch(0.21 0.022 278);
+  --muted-foreground: oklch(0.72 0.024 272);
+  --accent: oklch(0.26 0.036 276);
+  --accent-foreground: oklch(0.97 0.006 270);
+  --destructive: oklch(0.62 0.21 22);
+  --destructive-foreground: oklch(0.98 0.004 270);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.14 225);
+  --serb-cyan: oklch(0.78 0.14 222);
+  --serb-violet: oklch(0.62 0.18 292);
+  --serb-coral: oklch(0.69 0.18 14);
+  --ios-blue: oklch(0.62 0.2 254);
+  --ios-green: oklch(0.72 0.19 148);
+  --ios-red: oklch(0.62 0.23 26);
+  --ios-amber: oklch(0.78 0.17 75);
+  --ios-surface: oklch(0.15 0.01 270);
+  --ios-surface-elevated: oklch(0.22 0.012 270);
+  --discord-rail: oklch(0.21 0.008 265);
+  --discord-sidebar: oklch(0.26 0.01 265);
+  --discord-chat: oklch(0.29 0.01 265);
+  --discord-input: oklch(0.33 0.01 265);
+  --discord-blurple: oklch(0.58 0.2 272);
+  /* WhatsApp: true-black iOS look from the lostphonesa.com reference. */
+  --whatsapp-bg: oklch(0.15 0.002 286.1);
+  --whatsapp-out: oklch(0.377 0.07 163.4);
+  --whatsapp-in: oklch(0.269 0.004 286.2);
+  --whatsapp-green: oklch(0.71 0.182 151.2);
+  --whatsapp-chrome: oklch(0.192 0.002 286.2 / 90%);
+  --whatsapp-list: oklch(0 0 0);
+  --whatsapp-read: oklch(0.755 0.117 229.7);
+  --whatsapp-avatar: oklch(0.349 0.003 286.2);
+  --whatsapp-text2: oklch(0.645 0.007 286.2);
+  --whatsapp-sep: oklch(0.269 0.004 286.2);
+  --whatsapp-field: oklch(0.227 0.004 286.1);
+  --whatsapp-chip-border: oklch(0.294 0.004 286.2);
+  --whatsapp-chip-on: oklch(0.314 0.057 161.7);
+  --whatsapp-chip-on-text: oklch(0.885 0.093 156.4);
+  --whatsapp-chip-text: oklch(0.831 0.007 286.2);
+  --whatsapp-day: oklch(0.236 0.004 286.1 / 92%);
+  --whatsapp-soft-text: oklch(0.935 0.003 286.3);
+  --call-darken: oklch(0 0 0 / 66%);
+  --call-notification-glass: oklch(0.29 0.005 260 / 98%);
+  --notes-paper: oklch(0.15 0.008 80);
+  --notes-surface: oklch(0.22 0.01 80);
+  --notes-muted: oklch(0.66 0.015 80);
+  --notes-gold: oklch(0.79 0.15 84);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --notes-paper: oklch(0.14 0.008 80);
+  --notes-surface: oklch(0.21 0.01 80);
+  --notes-muted: oklch(0.68 0.015 80);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes ios-app-open {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+    border-radius: 38px;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    border-radius: 0px;
+  }
+}
+
+@keyframes ios-notif-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.92);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(3px) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes serb-ambient-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes reveal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@utility animate-ios-open {
+  animation: ios-app-open 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@utility animate-ios-notif {
+  animation: ios-notif-in 380ms cubic-bezier(0.18, 0.89, 0.32, 1.12) forwards;
+}
+
+@utility animate-serb-float {
+  animation: serb-ambient-float 8s ease-in-out infinite;
+}
+
+@utility animate-reveal-rise {
+  animation: reveal-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@utility ios-glass {
+  background: oklch(0.22 0.025 278 / 58%);
+  backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid oklch(1 0 0 / 14%);
+}
+
+@utility ios-glass-light {
+  background: oklch(0.98 0.005 270 / 16%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid oklch(1 0 0 / 20%);
+}
+
+@utility titanium-frame {
+  background: linear-gradient(
+    145deg,
+    oklch(0.46 0.012 265) 0%,
+    oklch(0.24 0.01 265) 18%,
+    oklch(0.32 0.012 265) 48%,
+    oklch(0.2 0.01 265) 78%,
+    oklch(0.42 0.012 265) 100%
+  );
+  box-shadow:
+    0 36px 90px -20px oklch(0 0 0 / 85%),
+    0 0 0 1px oklch(1 0 0 / 18%),
+    inset 0 0 0 2px oklch(0.12 0.008 265),
+    inset 0 1px 2px oklch(1 0 0 / 35%);
+}
+
+@utility serb-stage-bg {
+  background: var(--stage);
+}
+
+@utility serb-wallpaper-bg {
+  background-color: var(--wallpaper-fallback);
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.lock-logo-gap {
+  height: 17%;
+}
+.lost-mode-card {
+  background: var(--lost-mode-glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+}
+
+.lock-notification {
+  background: var(--notification-glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+.lock-notification:hover {
+  background: var(--dock-glass);
+}
+.lock-shortcut {
+  background-color: oklch(0 0 0 / 28%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+/* iOS lock screen: padlock under the island, date, then the large clock. */
+.lock-padlock {
+  margin-top: 2px;
+}
+.lock-date {
+  text-shadow: var(--text-shadow);
+}
+.lock-clock {
+  margin-top: -2px;
+  text-shadow: 0 1px 12px oklch(0 0 0 / 25%);
+}
+.lock-swipe-hint {
+  animation: lock-hint 3.2s ease-in-out 1.2s infinite;
+}
+@keyframes lock-hint {
+  0%, 70%, 100% { transform: none; opacity: 0.6; }
+  80% { transform: translateY(-3px); opacity: 1; }
+}
+/* The SARAB notification drops in once, then glows once to catch the eye. */
+.lock-notification-arrive {
+  animation:
+    lock-notif-in 620ms cubic-bezier(0.2, 0.9, 0.25, 1.08) both,
+    lock-notif-glow 1.8s ease-out 650ms 1 both;
+}
+@keyframes lock-notif-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.94); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes lock-notif-glow {
+  0% { box-shadow: 0 0 0 0 oklch(0.78 0.14 222 / 0%); }
+  35% { box-shadow: 0 0 0 4px oklch(0.78 0.14 222 / 35%), 0 0 28px oklch(0.78 0.14 222 / 35%); }
+  100% { box-shadow: 0 0 0 0 oklch(0.78 0.14 222 / 0%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lock-swipe-hint { animation: none; }
+  .lock-notification-arrive { animation: none; }
+}
+.lock-shortcut[aria-pressed="true"] {
+  background-color: var(--foreground);
+}
+.ios-dock {
+  background: var(--dock-glass);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--glass-border);
+}
+.notes-widget {
+  background: var(--widget-paper);
+  color: var(--widget-ink);
+}
+.notes-widget > span:first-child {
+  background: var(--widget-header);
+  color: var(--icon-ink);
+}
+.app-label {
+  text-shadow: var(--text-shadow);
+}
+.phone-home,
+.home-page {
+  animation: ios-home-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.phone-lock {
+  animation: none;
+}
+.hardware-button {
+  background: linear-gradient(90deg, var(--hardware), var(--muted-foreground), var(--hardware));
+}
+@keyframes ios-home-in {
+  from {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ios-lock-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+:root {
+  --phone-top-inset: 52px;
+  --phone-bottom-inset: 28px;
+  --phone-left-inset: 0px;
+  --phone-right-inset: 0px;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --phone-top-inset: calc(env(safe-area-inset-top, 0px) + 60px);
+    --phone-bottom-inset: calc(env(safe-area-inset-bottom, 0px) + 28px);
+    --phone-left-inset: env(safe-area-inset-left, 0px);
+    --phone-right-inset: env(safe-area-inset-right, 0px);
+  }
+}
+
+.phone-safe-screen {
+  padding-top: var(--phone-top-inset);
+  padding-bottom: var(--phone-bottom-inset);
+  padding-left: var(--phone-left-inset);
+  padding-right: var(--phone-right-inset);
+}
+
+@keyframes file-code-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+.file-code-shake {
+  animation: file-code-shake 400ms ease-in-out;
+}
+@keyframes file-line-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.file-reveal-line {
+  animation: file-line-fade 300ms ease-out both;
+}
+.file-notification-position {
+  top: calc(var(--phone-top-inset) + 4px);
+}
+
+/* Shared iOS chrome and home system icons. */
+.phone-status-bar {
+  height: calc(env(safe-area-inset-top, 0px) + 52px);
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) max(24px, env(safe-area-inset-right, 0px)) 0
+    max(24px, env(safe-area-inset-left, 0px));
+}
+.phone-island {
+  top: calc(env(safe-area-inset-top, 0px) + 11px);
+}
+.files-medium-widget {
+  background: var(--widget-paper);
+  color: var(--widget-ink);
+  min-height: 104px;
+}
+.system-app-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--icon-paper);
+  background: var(--icon-mail-base);
+  box-shadow: var(--app-art-shadow);
+}
+.system-icon-small {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+.system-icon-calendar {
+  background: var(--icon-paper);
+  color: var(--icon-ink);
+}
+.calendar-weekday {
+  color: var(--icon-alert);
+  font-size: 9px;
+  line-height: 14px;
+}
+.calendar-day {
+  font-size: 30px;
+  line-height: 32px;
+  font-weight: 300;
+}
+.system-icon-small .calendar-weekday {
+  font-size: 6px;
+  line-height: 9px;
+}
+.system-icon-small .calendar-day {
+  font-size: 21px;
+  line-height: 22px;
+}
+.system-icon-clock,
+.system-icon-battery {
+  background: var(--hardware);
+}
+.system-icon-settings,
+.system-icon-camera {
+  background: var(--icon-silver);
+  color: var(--icon-charcoal);
+}
+.system-icon-phone,
+.system-icon-messages {
+  background: var(--chat-icon-base);
+}
+.system-icon-calculator {
+  background: var(--icon-charcoal);
+  color: var(--icon-orange);
+}
+.system-icon-music {
+  background: linear-gradient(var(--icon-music-top), var(--icon-music-base));
+}
+.system-icon-weather {
+  background: var(--icon-weather-mid);
+}
+.system-icon-maps {
+  background: var(--icon-map-paper);
+  color: var(--icon-link);
+}
+.system-icon-safari {
+  background: var(--icon-paper);
+  color: var(--icon-link);
+}
+.decorative-app {
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.decorative-app:active {
+  transform: scale(0.88);
+}
+.decorative-app:active .system-app-icon {
+  filter: brightness(0.72);
+}
+.notification-app-icon > div > div:first-child {
+  width: 38px;
+  height: 38px;
+}
+.notification-stack {
+  position: relative;
+}
+.notification-stack-collapsed {
+  margin-bottom: 12px;
+}
+.notification-peeks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.notification-peek {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+.peek-0 {
+  transform: translateY(6px) scaleX(0.96);
+}
+.peek-1 {
+  transform: translateY(12px) scaleX(0.92);
+}
+.app-motion-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+}
+.phone-lock {
+  padding-left: calc(var(--phone-left-inset) + 16px);
+  padding-right: calc(var(--phone-right-inset) + 16px);
+}
+
+/* iOS Home blur is confined to the home image; the lock image stays sharp. */
+[data-wallpaper="home"] {
+  filter: blur(24px) brightness(0.78);
+  transform: scale(1.12);
+}
+.wa-avatar {
+  background: var(--whatsapp-avatar);
+}
+.wa-unread-space {
+  height: var(--wa-unread-space, 0px);
+}
+/* Bubble tail on the first message of a run: incoming on the right, outgoing on the left (Arabic iOS). */
+.wa-tail-out::before,
+.wa-tail-in::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 13px;
+  background: inherit;
+}
+.wa-tail-in {
+  border-top-right-radius: 5px;
+}
+.wa-tail-in::before {
+  right: -7px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  border-top-right-radius: 3px;
+}
+.wa-tail-out {
+  border-top-left-radius: 5px;
+}
+.wa-tail-out::before {
+  left: -7px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  border-top-left-radius: 3px;
+}
+/* Reserve room so the time never overlaps the last line, as WhatsApp does. */
+.wa-text::after {
+  content: "";
+  display: inline-block;
+  width: 58px;
+}
+.wa-text-out::after {
+  width: 76px;
+}
+.wa-bar {
+  background: var(--whatsapp-chrome);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+/* Contact avatars: a tinted circle with a lighter glyph of the same hue. */
+.wa-tone-0 { background: oklch(0.33 0.06 230); color: oklch(0.78 0.1 230); }
+.wa-tone-1 { background: oklch(0.32 0.07 150); color: oklch(0.8 0.12 150); }
+.wa-tone-2 { background: oklch(0.32 0.08 0); color: oklch(0.78 0.12 0); }
+.wa-tone-3 { background: oklch(0.36 0.07 70); color: oklch(0.82 0.11 70); }
+.wa-tone-4 { background: oklch(0.32 0.08 300); color: oklch(0.78 0.11 300); }
+.wa-tone-5 { background: oklch(0.34 0.06 190); color: oklch(0.8 0.09 190); }
+.call-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--call-darken);
+}
+.call-notification {
+  background: var(--call-notification-glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+}
+@keyframes call-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+.call-pulse {
+  animation: call-pulse 2s ease-in-out infinite;
+}
+@media (max-height: 820px) and (max-width: 599px) {
+  .home-icon-grid {
+    row-gap: 14px;
+  }
+  .home-page {
+    padding-top: 10px;
+  }
+  .files-medium-widget {
+    min-height: 96px;
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+}
+
+/* Discord's English navigation and profile overlays share phone safe-area chrome. */
+:root { --discord-muted: oklch(0.72 0.009 265); }
+@theme inline { --color-discord-muted: var(--discord-muted); }
+.discord-chat-view {
+  top: var(--phone-top-inset);
+  bottom: var(--phone-bottom-inset);
+  z-index: 2;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 300ms;
+}
+.discord-chat-view[data-open="true"] { transform: translateX(0); visibility: visible; }
+.discord-navigation[data-chat-open="true"] { visibility: hidden; }
+@keyframes profile-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.profile-slide, .rtl-push-view { animation: profile-in 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes ringing-shake {
+  0%, 24%, 100% { transform: translateX(0); }
+  4%, 12%, 20% { transform: translateX(-3px) rotate(-0.5deg); }
+  8%, 16% { transform: translateX(3px) rotate(0.5deg); }
+}
+.call-shake { animation: ringing-shake 1500ms ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .call-shake { animation: none; }
+  .profile-slide, .rtl-push-view, .phone-home, .home-page, .animate-ios-notif {
+    animation: phone-fade-in 150ms ease-out both !important;
+  }
+  .discord-chat-view { transform: none; opacity: 0; transition: opacity 150ms, visibility 150ms !important; }
+  .discord-chat-view[data-open="true"] { opacity: 1; }
+  .phone-lock { transform: none !important; }
+  [data-testid="iphone-fullscreen"] > [style], [data-testid="iphone-frame"] [style*="border-radius"] {
+    transform: none !important;
+  }
+  .banner-exit { animation: phone-fade-out 180ms ease-in both !important; }
+}
+
+/* Touch feedback is immediate, including decorative controls; lists alone scroll. */
+.serb-stage-bg, .serb-stage-bg * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.serb-stage-bg :is(button, a, [role="button"]):active {
+  opacity: 0.6;
+  transition-duration: 0ms;
+}
+.serb-stage-bg :is(button, a, [role="button"]) { touch-action: manipulation; }
+.serb-stage-bg [role="button"].touch-none { touch-action: none; }
+.serb-stage-bg button:active:is([data-testid^="note-list-item"], [data-testid^="files-"], [data-testid="locked-file-item"], [data-testid^="discord-channel-"], [data-testid^="whatsapp-chat-row-"]) {
+  background-color: var(--muted);
+}
+.home-icon-press { transition: transform 100ms; }
+.home-grid-app:active .home-icon-press, .decorative-app:active > :first-child {
+  transform: scale(0.92);
+  transition-duration: 0ms;
+}
+@keyframes phone-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes phone-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes banner-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-40px); } }
+.banner-exit { animation: banner-out 180ms ease-in both; }
+@media (max-height: 700px) and (max-width: 599px) {
+  .file-keypad-layout { gap: 10px; }
+}
+
+/* Isolated artwork tokens never recolor app screens, document glyphs or wallpaper. */
+:root {
+  --app-art-paper: #ffffff;
+  --app-art-ink: #080808;
+  --app-art-glitch-deep: #1a1030;
+  --app-art-glitch-cyan: #4fd8ff;
+  --app-art-glitch-coral: #ff5a7a;
+  --app-art-green-top: #5FFC7B;
+  --app-art-green-base: #28D146;
+  --app-art-discord: #5865F2;
+  --app-art-folder-top: #1E88F5;
+  --app-art-folder-base: #4FB3FF;
+  --app-art-notes-band: #FFD60A;
+  --app-art-rule: #d8d8dd;
+  --app-art-gear-top: #9A9AA0;
+  --app-art-gear-base: #6E6E73;
+  --app-art-gear-dark: #35353a;
+  --app-art-gear-rim: #bfc0c6;
+  --app-art-weather-top: #3DA0F5;
+  --app-art-weather-base: #1C6FD9;
+  --app-art-sun: #ffd52d;
+  --app-art-map-paper: #f1eddc;
+  --app-art-map-green: #b9df9a;
+  --app-art-map-block: #e5dfc5;
+  --app-art-map-road: #4ba5ec;
+  --app-art-calculator-base: #333337;
+  --app-art-key-dark: #46464a;
+  --app-art-key-grey: #79797e;
+  --app-art-orange: #ff9500;
+  --app-art-camera-top: #e6e6e9;
+  --app-art-camera-base: #b7b7bd;
+  --app-art-lens: #12263c;
+  --app-art-lens-glint: #47688d;
+  --app-art-mail-top: #1A8CFF;
+  --app-art-mail-base: #0A62E0;
+  --app-art-store-top: #1FB6FF;
+  --app-art-store-base: #0A6CFF;
+  --app-art-red: #ef3340;
+  --app-art-compass: #139ce8;
+  --app-art-music-top: #FC5C7D;
+  --app-art-music-base: #F5254B;
+  --app-art-shadow: 0 2px 5px oklch(0 0 0 / 16%);
+}
+.ios-icon-artwork { box-shadow: var(--app-art-shadow); }
+
+/* Short screens (iPhone Safari with its address bar, iPhone SE): keep every home row
+   clear of the dock and keep the lock notifications above the wallpaper logo. */
+@media (max-height: 720px) and (max-width: 599px) {
+  .home-page { padding-top: 4px; }
+  .files-medium-widget { min-height: 72px; margin-bottom: 12px; padding: 10px 12px; }
+  .home-icon-grid { row-gap: 14px; }
+  .home-search-pill { display: none; }
+  .home-dock { padding-top: 10px; padding-bottom: 10px; }
+}
+@media (max-height: 820px) and (max-width: 599px) {
+  .lock-clock { font-size: 76px; margin-top: 0; }
+  .lock-date { font-size: 18px; margin-top: 4px; }
+  .lost-mode-card { margin-top: 6px; padding-top: 7px; padding-bottom: 7px; }
+  .lock-notification { min-height: 58px; padding-top: 7px; padding-bottom: 7px; }
+  .lock-logo-gap { height: 13%; }
+  [data-wallpaper="lock"] { background-position: center calc(100% + 4vh); }
+}
+
+/* WhatsApp status viewer: the active segment fills over the 4s auto-advance. */
+@keyframes status-fill { from { width: 0; } to { width: 100%; } }
+.status-progress { animation: status-fill 4s linear both; }
+@media (prefers-reduced-motion: reduce) { .status-progress { animation: none; width: 100%; } }
+
+/* ───────── Glitch in the Phone ───────── */
+.glitch-screen {
+  background:
+    radial-gradient(120% 70% at 50% 0%, oklch(0.24 0.08 292 / 55%), transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, oklch(0.3 0.09 222 / 35%), transparent 60%),
+    var(--hardware);
+}
+.glitch-scan {
+  background: repeating-linear-gradient(to bottom, oklch(1 0 0 / 3.5%) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch-text::before {
+  color: var(--serb-cyan);
+  transform: translateX(-1.5px);
+  mix-blend-mode: screen;
+  animation: glitch-slice 3.2s steps(1) infinite;
+}
+.glitch-text::after {
+  color: var(--serb-coral);
+  transform: translateX(1.5px);
+  mix-blend-mode: screen;
+  animation: glitch-slice 2.7s steps(1) infinite reverse;
+}
+@keyframes glitch-slice {
+  0%, 86%, 100% { clip-path: inset(0 0 100% 0); }
+  88% { clip-path: inset(15% 0 55% 0); }
+  91% { clip-path: inset(60% 0 12% 0); }
+  94% { clip-path: inset(35% 0 40% 0); }
+}
+.glitch-notice {
+  background: var(--notification-glass);
+  border: 1px solid oklch(0.78 0.14 222 / 35%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 0 24px oklch(0.78 0.14 222 / 18%);
+  animation: glitch-drop 520ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes glitch-drop {
+  from { transform: translateY(-24px); opacity: 0; filter: blur(4px); }
+  60% { transform: translateY(2px) skewX(-2deg); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+.glitch-noise {
+  background:
+    repeating-linear-gradient(90deg, oklch(1 0 0 / 7%) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, oklch(0.78 0.14 222 / 9%) 0 2px, transparent 2px 7px);
+  animation: glitch-jitter 180ms steps(2) infinite;
+  transition: opacity 200ms;
+}
+@keyframes glitch-jitter {
+  50% { transform: translate(-2px, 1px); }
+}
+.glitch-in { animation: glitch-fade 320ms ease-out both; }
+@keyframes glitch-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.glitch-stage { animation: glitch-enter 560ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes glitch-enter {
+  0% { opacity: 0; filter: blur(6px); transform: translateX(6px); }
+  18% { opacity: 0.6; transform: translateX(-4px) skewX(3deg); }
+  30% { transform: translateX(2px); }
+  100% { opacity: 1; filter: none; transform: none; }
+}
+.glitch-progress-now { animation: glitch-pulse 1.6s ease-in-out infinite; }
+@keyframes glitch-pulse { 50% { opacity: 0.45; } }
+.glitch-burst {
+  background: linear-gradient(transparent 0 30%, oklch(0.78 0.14 222 / 45%) 30% 33%, transparent 33% 62%, oklch(0.69 0.18 14 / 45%) 62% 64%, transparent 64%);
+  animation: glitch-burst 900ms steps(6) both;
+}
+@keyframes glitch-burst {
+  0% { opacity: 0; }
+  20% { opacity: 1; transform: translateX(-8px); }
+  50% { opacity: 1; transform: translateX(6px) scaleY(1.4); background-color: oklch(1 0 0 / 12%); }
+  100% { opacity: 0; transform: none; background-color: oklch(1 0 0 / 0%); }
+}
+.glitch-halo {
+  background: radial-gradient(50% 35% at 50% 45%, oklch(0.78 0.14 222 / 22%), transparent 70%);
+  animation: glitch-fade 1.6s ease-out both;
+}
+.glitch-line { animation: glitch-enter 900ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+.glitch-line-2 { animation-delay: 700ms; }
+.glitch-line-3 { animation-delay: 1400ms; }
+/* The home icon flickers now and then: a hidden app waiting to be found. */
+.system-icon-glitch { animation: icon-flicker 7s steps(1) infinite; }
+@keyframes icon-flicker {
+  0%, 93%, 100% { filter: none; transform: none; }
+  94% { filter: hue-rotate(60deg) saturate(1.6); transform: translateX(-1.5px); }
+  96% { filter: none; transform: translateX(1.5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text::before, .glitch-text::after, .glitch-noise, .glitch-progress-now, .system-icon-glitch { animation: none; }
+  .glitch-notice, .glitch-in, .glitch-stage, .glitch-burst, .glitch-halo, .glitch-line { animation-duration: 1ms; animation-delay: 0ms; }
+}
